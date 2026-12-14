@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10131d">
+  <title>Free Fire Player Profile</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      padding: 24px; color: #f5f7ff; font-family: Arial, sans-serif;
+      background: radial-gradient(circle at top, #29334d 0, #10131d 58%);
+    }
+    .card {
+      width: min(100%, 420px); padding: 32px 24px; text-align: center;
+      border: 1px solid #39445d; border-radius: 22px;
+      background: rgba(19, 24, 38, .96); box-shadow: 0 20px 60px #0008;
+    }
+    .logo { font-size: 46px; margin-bottom: 8px; }
+    h1 { margin: 8px 0; font-size: 25px; letter-spacing: 1px; }
+    .sub { color: #aeb8ce; line-height: 1.5; font-size: 14px; }
+    .uid-box {
+      margin: 26px 0 18px; padding: 16px; border-radius: 14px;
+      background: #0e1220; border: 1px solid #38435b;
+    }
+    .label { color: #9da9c2; font-size: 12px; letter-spacing: 2px; }
+    .uid { margin-top: 8px; font-size: 28px; font-weight: 800; letter-spacing: 2px; }
+    button {
+      width: 100%; border: 0; border-radius: 12px; padding: 16px;
+      font-size: 15px; font-weight: 800; cursor: pointer;
+      color: #111522; background: linear-gradient(90deg, #ffca48, #ff8b38);
+    }
+    button:active { transform: scale(.99); }
+    .copy {
+      margin-top: 10px; background: #273149; color: #f5f7ff;
+      border: 1px solid #45516b;
+    }
+    .note { margin-top: 20px; color: #9da9c2; font-size: 12px; line-height: 1.55; }
+    #status { min-height: 18px; margin-top: 12px; color: #ffd36a; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="logo">🔥</div>
+    <h1>FREE FIRE PROFILE</h1>
+    <p class="sub">Player UID profile shortcut</p>
+
+    <section class="uid-box">
+      <div class="label">PLAYER UID</div>
+      <div class="uid" id="uid">4042409466</div>
+    </section>
+
+    <button onclick="openGame()">OPEN FREE FIRE</button>
+    <button class="copy" onclick="copyUid()">COPY UID</button>
+    <div id="status" role="status"></div>
+
+    <p class="note">
+      The button attempts to open Free Fire. If it opens the game but not the
+      exact profile, use the copied UID to search for player 4042409466 inside
+      the game. Direct UID-to-profile opening depends on an official deep link
+      supported by the game.
+    </p>
+  </main>
+
+  <script>
+    const playerUid = "4042409466";
+
+    async function copyUid() {
+      try {
+        await navigator.clipboard.writeText(playerUid);
+        document.getElementById("status").textContent = "UID copied!";
+      } catch (e) {
+        document.getElementById("status").textContent = "Your UID is: " + playerUid;
+      }
+    }
+
+    function openGame() {
+      document.getElementById("status").textContent =
+        "Trying to open Free Fire… If it does not open, copy the UID and open the game manually.";
+      // Launch the standard Free Fire Android app if installed.
+      window.location.href =
+        "intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.dts.freefireth;end";
+    }
+  </script>
+</body>
+</html>
