@@ -81,6 +81,12 @@
       // Launch the standard Free Fire Android app if installed.
       window.location.href =
         "intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.dts.freefireth;end";
+    }function openGame() {
+      document.getElementById("status").textContent =
+        "Trying to open Free Fire… If it does not open, copy the UID and open the game manually.";
+      // Launch the standard Free Fire Android app if installed.
+      window.location.href =
+        "intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.dts.freefireth;end";
     }
   </script>
 </body>
