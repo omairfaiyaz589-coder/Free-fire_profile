@@ -76,18 +76,19 @@
     }
 
     function openGame() {
-      document.getElementById("status").textContent =
-        "Trying to open Free Fire… If it does not open, copy the UID and open the game manually.";
-      // Launch the standard Free Fire Android app if installed.
-      window.location.href =
-        "intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.dts.freefireth;end";
-    }function openGame() {
-      document.getElementById("status").textContent =
-        "Trying to open Free Fire… If it does not open, copy the UID and open the game manually.";
-      // Launch the standard Free Fire Android app if installed.
-      window.location.href =
-        "intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.dts.freefireth;end";
-    }
+  document.getElementById("status").textContent =
+    "Opening Free Fire...";
+
+  const isAndroid = /Android/i.test(navigator.userAgent);
+
+  if (isAndroid) {
+    window.location.href =
+      "intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.dts.freefireth;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.dts.freefireth;end";
+  } else {
+    document.getElementById("status").textContent =
+      "Please open Free Fire on your Android phone and search UID: " + playerUid;
+  }
+}q
   </script>
 </body>
 </html>
